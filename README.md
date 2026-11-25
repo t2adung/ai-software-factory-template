@@ -5,12 +5,14 @@ A reusable Codex Cloud and Codex CLI repository for SaaS, EdTech, LMS, AI tutors
 ## Start or resume a project
 
 1. Copy this repository into a new project or use it as a template when the GitHub template setting is enabled. Start on a feature branch.
-2. Fill in [IDEA.md](IDEA.md). Select a mode and document the stack and open assumptions in [PLANS.md](PLANS.md).
-3. In a Codex Cloud task connected to the repository, or in `codex` started at the checkout root, ask: “Use the orchestrator skill. Resume PLANS.md and execute the next milestone through verification. Prepare a pull request.”
-4. Keep requirements and acceptance IDs in project documentation using [docs/templates](docs/templates). Commit each milestone with an updated plan and record tradeoffs in [docs/DECISIONS.md](docs/DECISIONS.md).
-5. After an interruption, reopen the same branch or restore the last checkpoint commit. Read the plan, check `git status` and recent commits, reconcile any local work, and rerun the affected gates before advancing.
+2. Write a few sentences in Vietnamese or English in [RAW_IDEA.md](RAW_IDEA.md) or directly in Codex. Ask “Use Idea Builder to turn this idea into a specification” or “Dùng Idea Builder để viết đặc tả cho ý tưởng này.” Technical details are optional.
+3. Review the generated IDEA.md and Vietnamese summary. Discovery defaults to INTERACTIVE, with QUICK for fewer questions and RESEARCH for a deeper feasibility and cost comparison. Explicitly approve the presented revision when it is ready.
+4. After approval, Idea Builder initializes the project PLANS.md and hands off to the orchestrator for planning, implementation, testing, evaluation and delivery. Keep acceptance IDs linked to evidence and record tradeoffs in [docs/DECISIONS.md](docs/DECISIONS.md).
+5. Resume on the same feature branch or restore the last checkpoint. Ask Codex to resume from IDEA_REVIEW.md during discovery or PLANS.md after handoff. Reconcile the current files with the recorded checkpoint and rerun affected gates.
 
-The [13 Codex skills](.agents/skills) guide Idea → Research → Requirements → Architecture → UI/UX → Planning → Implementation → Testing → Review → Fix → Retest → Release. Skills can run sequentially in one agent session. The workflow ends with verified evidence and a pull request for review.
+See [Idea Discovery](docs/workflows/idea-discovery.md) for modes, approval and handoff, and [three synthetic examples](examples/idea-discovery/README.md) for raw ideas and complete specifications. Use `python3 scripts/validate_idea.py IDEA.md` to check specification structure and `python3 -m unittest discover -s scripts` to verify the templates, examples and workflow structure.
+
+The [Codex skills](.agents/skills) can run sequentially in one session. The delivery workflow ends with verified evidence and a pull request for review.
 
 Laravel/PHP with Vue or Nuxt and Node/TypeScript with React, Next.js or NestJS are supported starting points. Pick MySQL, PostgreSQL, SQLite, or Redis according to persistence and concurrency requirements. Tailwind, Bootstrap, and shadcn/ui are options when the product needs a component or styling system. Typical tests use PHPUnit, Pest, Vitest, or Playwright. Record changes in stack, including equivalent choices, in the decision log.
 
