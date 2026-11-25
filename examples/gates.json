@@ -1,0 +1,70 @@
+{
+  "unit": {
+    "command": [
+      "bash",
+      "scripts/references.sh",
+      "unit"
+    ]
+  },
+  "integration": {
+    "command": [
+      "bash",
+      "scripts/references.sh",
+      "integration"
+    ]
+  },
+  "browser": {
+    "command": [
+      "bash",
+      "scripts/references.sh",
+      "browser"
+    ]
+  },
+  "coverage": {
+    "command": [
+      "bash",
+      "scripts/references.sh",
+      "coverage"
+    ]
+  },
+  "responsive": {
+    "command": [
+      "bash",
+      "scripts/references.sh",
+      "responsive"
+    ]
+  },
+  "accessibility": {
+    "command": [
+      "bash",
+      "scripts/references.sh",
+      "accessibility"
+    ]
+  },
+  "auth": {
+    "applicable": false,
+    "reason": "Reference features are intentionally public and operate on synthetic inputs."
+  },
+  "database": {
+    "applicable": false,
+    "reason": "Both APIs are stateless and store no data."
+  },
+  "security": {
+    "command": [
+      "bash",
+      "scripts/references.sh",
+      "security"
+    ]
+  },
+  "performance": {
+    "command": [
+      "bash",
+      "scripts/references.sh",
+      "performance"
+    ]
+  },
+  "ai-accuracy": {
+    "applicable": false,
+    "reason": "Both reference features use deterministic logic."
+  }
+}

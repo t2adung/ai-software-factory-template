@@ -1,0 +1,80 @@
+{
+  "gates": [
+    {
+      "id": "requirements",
+      "automated": false,
+      "conditional": false
+    },
+    {
+      "id": "unit",
+      "automated": true,
+      "conditional": false
+    },
+    {
+      "id": "integration",
+      "automated": true,
+      "conditional": false
+    },
+    {
+      "id": "browser",
+      "automated": true,
+      "conditional": true
+    },
+    {
+      "id": "coverage",
+      "automated": true,
+      "conditional": false,
+      "coverage_min": 90
+    },
+    {
+      "id": "responsive",
+      "automated": false,
+      "conditional": true
+    },
+    {
+      "id": "accessibility",
+      "automated": true,
+      "conditional": true
+    },
+    {
+      "id": "auth",
+      "automated": false,
+      "conditional": true
+    },
+    {
+      "id": "database",
+      "automated": true,
+      "conditional": true
+    },
+    {
+      "id": "security",
+      "automated": true,
+      "conditional": false
+    },
+    {
+      "id": "privacy",
+      "automated": false,
+      "conditional": false
+    },
+    {
+      "id": "performance",
+      "automated": true,
+      "conditional": false
+    },
+    {
+      "id": "ai-accuracy",
+      "automated": true,
+      "conditional": true
+    },
+    {
+      "id": "rollback",
+      "automated": false,
+      "conditional": false
+    },
+    {
+      "id": "operability",
+      "automated": false,
+      "conditional": false
+    }
+  ]
+}

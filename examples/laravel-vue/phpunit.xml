@@ -1,0 +1,7 @@
+<phpunit bootstrap="vendor/autoload.php" cacheDirectory=".phpunit.cache">
+  <testsuites>
+    <testsuite name="unit"><file>test/QuizTest.php</file></testsuite>
+    <testsuite name="integration"><file>test/ApiTest.php</file></testsuite>
+  </testsuites>
+  <source><include><directory>app</directory></include></source>
+</phpunit>
