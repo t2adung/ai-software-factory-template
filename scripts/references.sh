@@ -8,7 +8,14 @@ case "${1:-}" in
     (cd examples/laravel-vue && php vendor/bin/phpunit --testsuite "$1")
     ;;
   coverage)
-    npm --prefix examples/node-react run test:coverage
+    (
+      cd examples/node-react
+      for file in src/controller.js src/quote.js; do
+        test -f "$file"
+        node --test --experimental-test-coverage --test-coverage-include="$file" \
+          --test-coverage-lines="${FACTORY_COVERAGE_MIN:-60}" test/unit.test.js test/integration.test.js
+      done
+    )
     mkdir -p examples/laravel-vue/coverage
     (cd examples/laravel-vue && XDEBUG_MODE=coverage php vendor/bin/phpunit --coverage-clover coverage/clover.xml)
     python3 scripts/php-coverage.py

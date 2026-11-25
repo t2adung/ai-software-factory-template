@@ -7,9 +7,13 @@
     "start": "node src/server.js",
     "build": "vite build",
     "test:unit": "node --test test/unit.test.js",
-    "test:integration": "node --test test/integration.test.js",
-    "test:coverage": "c8 --all --include src/quote.js --include src/controller.js --check-coverage --per-file --lines ${FACTORY_COVERAGE_MIN:-60} node --test test/unit.test.js test/integration.test.js"
+    "test:integration": "node --test test/integration.test.js"
   },
-  "dependencies": {"react": "^19.2.0", "react-dom": "^19.2.0"},
-  "devDependencies": {"vite": "^8.0.0", "c8": "^11.0.0"}
+  "dependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "vite": "^8.0.0"
+  }
 }
