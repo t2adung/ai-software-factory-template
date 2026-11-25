@@ -1,0 +1,52 @@
+name: Factory quality
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: quality-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            examples/*/package-lock.json
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          coverage: xdebug
+          tools: composer:v2
+      - name: Install locked dependencies
+        run: |
+          npm ci
+          npm ci --prefix examples/node-react
+          npm ci --prefix examples/laravel-vue
+          mkdir -p examples/laravel-vue/bootstrap/cache examples/laravel-vue/storage/framework/views examples/laravel-vue/storage/logs
+          composer install --working-dir=examples/laravel-vue --no-interaction --prefer-dist
+          npx playwright install --with-deps chromium
+      - name: Verify gate runner and frontend builds
+        run: |
+          python3 -m unittest discover -s scripts
+          npm --prefix examples/node-react run build
+          npm --prefix examples/laravel-vue run build
+      - name: Verify reference applications
+        run: python3 scripts/gates.py prototype --manifest examples/gates.json --automated-only
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: verification
+          include-hidden-files: true
+          path: |
+            .factory/prototype.json
+            examples/laravel-vue/coverage/clover.xml
+            test-results/

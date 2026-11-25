@@ -1,0 +1,14 @@
+{
+  "requirements": {
+    "source": "<snapshot from scripts/gates.py MODE --fingerprint>",
+    "status": "pass",
+    "reviewer": "<reviewer>",
+    "evidence": "<acceptance IDs and matching test evidence>"
+  },
+  "privacy": {
+    "source": "<same snapshot>",
+    "status": "pass",
+    "reviewer": "<reviewer>",
+    "evidence": "<review of collected data, access and retention>"
+  }
+}

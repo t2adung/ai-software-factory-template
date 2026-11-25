@@ -1,0 +1,12 @@
+{
+  "unit": {"command": ["npm", "run", "test:unit"]},
+  "integration": {"command": ["npm", "run", "test:integration"]},
+  "browser": {"command": ["npm", "run", "test:e2e"]},
+  "coverage": {"command": ["npm", "run", "test:coverage"]},
+  "accessibility": {"command": ["npm", "run", "test:a11y"]},
+  "database": {"applicable": false, "reason": "Example uses no persistent storage."},
+  "auth": {"applicable": false, "reason": "Example serves public synthetic data."},
+  "security": {"command": ["npm", "audit", "--audit-level=high"]},
+  "performance": {"command": ["npm", "run", "test:performance"]},
+  "ai-accuracy": {"applicable": false, "reason": "Example uses no AI."}
+}
